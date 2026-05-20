@@ -1,5 +1,6 @@
 package com.vdr.timestest.presentation.users
 
+import android.net.http.HttpException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vdr.timestest.domain.usecase.GetUsersUseCase
@@ -10,6 +11,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.IOException
+import java.net.UnknownHostException
 import javax.inject.Inject
 
 @HiltViewModel
@@ -49,7 +52,14 @@ class UsersViewModel @Inject constructor(
             _uiState.value = UsersUiState.Loading
             getUsersUseCase()
                 .onSuccess { users -> _uiState.value = UsersUiState.Success(users) }
-                .onFailure { error -> _uiState.value = UsersUiState.Error(error.message ?: "Unknown error") }
+                .onFailure { error -> _uiState.value = UsersUiState.Error(getErrorMessage(error)) }
         }
+    }
+
+    private fun getErrorMessage(throwable: Throwable): String = when (throwable) {
+        is UnknownHostException -> "No internet connection"
+        is HttpException -> "Server error. Try again later."
+        is IOException -> "Network problem. Check your connection."
+        else -> "Couldn't load users."
     }
 }
