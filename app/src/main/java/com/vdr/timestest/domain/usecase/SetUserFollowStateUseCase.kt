@@ -6,7 +6,7 @@ import javax.inject.Inject
 class SetUserFollowStateUseCase @Inject constructor(
     private val userRepository: UserRepository
 ) {
-    suspend operator fun invoke(userId: Long, followed: Boolean) {
-        userRepository.setFollowed(userId, followed)
+    suspend operator fun invoke(userId: Long, isFollowing: Boolean) {
+        userRepository.updateFollowingState(userId, isFollowing)
     }
 }

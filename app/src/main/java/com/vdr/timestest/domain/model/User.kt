@@ -5,5 +5,5 @@ data class User(
     val displayName: String,
     val reputation: Long,
     val profileImageUrl: String?,
-    val isFollowed: Boolean = false,
+    val isFollowing: Boolean = false,
 )
