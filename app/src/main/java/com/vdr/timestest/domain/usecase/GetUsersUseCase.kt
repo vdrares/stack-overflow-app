@@ -2,8 +2,8 @@ package com.vdr.timestest.domain.usecase
 
 import com.vdr.timestest.data.repository.UserRepository
 import com.vdr.timestest.domain.model.User
-import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
 class GetUsersUseCase @Inject constructor(
     private val userRepository: UserRepository
