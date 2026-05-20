@@ -44,7 +44,7 @@ class UsersViewModel @Inject constructor(
         }
     }
 
-    private fun loadUsers() {
+    fun loadUsers() {
         viewModelScope.launch {
             _uiState.value = UsersUiState.Loading
             getUsersUseCase()
